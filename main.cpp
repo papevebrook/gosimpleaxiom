@@ -9,7 +9,6 @@ int main() {
     gentle_signal::evaluate_roman_numeral();
     gentle_signal::simplify_unix_path();
     gentle_signal::compute_discrete_log_small();
-    gentle_signal::decode_nested_string();
     gentle_signal::sum_over_submasks();
     golden_haven();
     noble_marble();

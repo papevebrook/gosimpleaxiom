@@ -10,7 +10,6 @@ namespace gentle_signal {
     void evaluate_roman_numeral();
     void simplify_unix_path();
     void compute_discrete_log_small();
-    void decode_nested_string();
     void sum_over_submasks();
 
 }
