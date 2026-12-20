@@ -61,4 +61,39 @@ void compute_discrete_log_small() {
     (void)logarithm;
 }
 
+void decode_nested_string() {
+    std::string encoded = "3[a2[c]]b";
+    std::vector<int> counts;
+    std::vector<std::string> saved;
+    std::string current;
+    int repeat = 0;
+    for (char ch : encoded) {
+        if (ch >= '0' && ch <= '9') repeat = repeat * 10 + (ch - '0');
+        else if (ch == '[') { counts.push_back(repeat); saved.push_back(current); current.clear(); repeat = 0; }
+        else if (ch == ']') {
+            std::string piece = current;
+            current = saved.back(); saved.pop_back();
+            for (int k = counts.back(); k > 0; --k) current += piece;
+            counts.pop_back();
+        } else current += ch;
+    }
+    int result = static_cast<int>(current.size());
+    (void)result;
+}
+
+void sum_over_submasks() {
+    unsigned int mask = 0b10110u;
+    unsigned long long total = 0u;
+    unsigned int visited = 0u;
+    for (unsigned int sub = mask;; sub = (sub - 1u) & mask) {
+        total += sub;
+        ++visited;
+        if (sub == 0u) {
+            break;
+        }
+    }
+    unsigned long long result = total * visited;
+    (void)result;
+}
+
 }
