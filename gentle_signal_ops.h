@@ -1,0 +1,16 @@
+#ifndef GENTLE_SIGNAL_H
+#define GENTLE_SIGNAL_H
+
+#include <string>
+#include <vector>
+
+namespace gentle_signal {
+
+    void count_vowel_substrings_of_length();
+    void evaluate_roman_numeral();
+    void simplify_unix_path();
+    void compute_discrete_log_small();
+
+}
+
+#endif

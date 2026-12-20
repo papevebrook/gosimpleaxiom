@@ -1,0 +1,15 @@
+#include "gentle_signal_ops.h"
+
+extern "C" int lunar_crescent();
+extern "C" void golden_haven();
+extern "C" void noble_marble();
+
+int main() {
+    gentle_signal::count_vowel_substrings_of_length();
+    gentle_signal::evaluate_roman_numeral();
+    gentle_signal::simplify_unix_path();
+    gentle_signal::compute_discrete_log_small();
+    golden_haven();
+    noble_marble();
+    return lunar_crescent();
+}

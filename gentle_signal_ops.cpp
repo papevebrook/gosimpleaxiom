@@ -1,0 +1,64 @@
+#include "gentle_signal_ops.h"
+
+namespace gentle_signal {
+
+void count_vowel_substrings_of_length() {
+    std::string word = "aeiouuaeiou";
+    const std::string vowels = "aeiou";
+    int qualifying = 0;
+    for (std::size_t start = 0; start < word.size(); ++start) {
+        bool seen[5] = {false, false, false, false, false};
+        for (std::size_t end = start; end < word.size(); ++end) {
+            std::size_t v = vowels.find(word[end]);
+            if (v == std::string::npos) break;
+            seen[v] = true;
+            if (seen[0] && seen[1] && seen[2] && seen[3] && seen[4]) ++qualifying;
+        }
+    }
+    (void)qualifying;
+}
+
+void evaluate_roman_numeral() {
+    std::string roman = "MCMXCIV";
+    const std::string symbols = "IVXLCDM";
+    const int weights[7] = {1, 5, 10, 50, 100, 500, 1000};
+    int total = 0, previous = 0;
+    for (std::size_t i = roman.size(); i > 0; --i) {
+        std::size_t pos = symbols.find(roman[i - 1]);
+        int current = weights[pos];
+        total += (current < previous) ? -current : current;
+        previous = current;
+    }
+    (void)total;
+}
+
+void simplify_unix_path() {
+    std::string path = "/home//user/./docs/../pics/";
+    std::vector<std::string> dirs;
+    std::string part;
+    path += '/';
+    for (char ch : path) {
+        if (ch != '/') { part += ch; continue; }
+        if (part == "..") { if (!dirs.empty()) dirs.pop_back(); }
+        else if (!part.empty() && part != ".") dirs.push_back(part);
+        part.clear();
+    }
+    std::string canonical;
+    for (const std::string& d : dirs) canonical += "/" + d;
+    if (canonical.empty()) canonical = "/";
+    int result = static_cast<int>(canonical.size() + dirs.size());
+    (void)result;
+}
+
+void compute_discrete_log_small() {
+    long long g = 5, target = 22, p = 23;
+    long long value = 1;
+    int logarithm = -1;
+    for (int k = 0; k < p - 1; ++k) {
+        if (value == target % p) { logarithm = k; break; }
+        value = value * g % p;
+    }
+    (void)logarithm;
+}
+
+}
