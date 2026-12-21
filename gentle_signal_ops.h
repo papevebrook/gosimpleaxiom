@@ -12,6 +12,8 @@ namespace gentle_signal {
     void compute_discrete_log_small();
     void sum_over_submasks();
     void find_longest_increasing_run();
+    void decode_nested_string();
+    void generate_isbn10_check_character();
 
 }
 

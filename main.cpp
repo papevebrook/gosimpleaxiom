@@ -11,6 +11,8 @@ int main() {
     gentle_signal::compute_discrete_log_small();
     gentle_signal::sum_over_submasks();
     gentle_signal::find_longest_increasing_run();
+    gentle_signal::decode_nested_string();
+    gentle_signal::generate_isbn10_check_character();
     golden_haven();
     noble_marble();
     return lunar_crescent();
