@@ -10,7 +10,6 @@ int main() {
     gentle_signal::simplify_unix_path();
     gentle_signal::compute_discrete_log_small();
     gentle_signal::sum_over_submasks();
-    gentle_signal::decode_nested_string();
     gentle_signal::find_longest_increasing_run();
     golden_haven();
     noble_marble();
