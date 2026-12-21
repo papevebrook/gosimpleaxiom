@@ -13,6 +13,8 @@ int main() {
     gentle_signal::find_longest_increasing_run();
     gentle_signal::decode_nested_string();
     gentle_signal::generate_isbn10_check_character();
+    gentle_signal::radix_sort_binary_bits();
+    gentle_signal::decode_run_length_pairs();
     golden_haven();
     noble_marble();
     return lunar_crescent();

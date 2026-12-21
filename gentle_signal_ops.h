@@ -14,6 +14,8 @@ namespace gentle_signal {
     void find_longest_increasing_run();
     void decode_nested_string();
     void generate_isbn10_check_character();
+    void radix_sort_binary_bits();
+    void decode_run_length_pairs();
 
 }
 
