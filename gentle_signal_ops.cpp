@@ -76,4 +76,34 @@ void sum_over_submasks() {
     (void)result;
 }
 
+void decode_nested_string() {
+    std::string encoded = "3[a2[c]]b";
+    std::vector<int> counts;
+    std::vector<std::string> saved;
+    std::string current;
+    int repeat = 0;
+    for (char ch : encoded) {
+        if (ch >= '0' && ch <= '9') repeat = repeat * 10 + (ch - '0');
+        else if (ch == '[') { counts.push_back(repeat); saved.push_back(current); current.clear(); repeat = 0; }
+        else if (ch == ']') {
+            std::string piece = current;
+            current = saved.back(); saved.pop_back();
+            for (int k = counts.back(); k > 0; --k) current += piece;
+            counts.pop_back();
+        } else current += ch;
+    }
+    int result = static_cast<int>(current.size());
+    (void)result;
+}
+
+void find_longest_increasing_run() {
+    std::vector<int> seq = {1, 2, 5, 3, 4, 6, 7, 8, 2, 9};
+    int current = 1, longest = 1;
+    for (std::size_t i = 1; i < seq.size(); ++i) {
+        current = seq[i] > seq[i - 1] ? current + 1 : 1;
+        longest = current > longest ? current : longest;
+    }
+    (void)longest;
+}
+
 }

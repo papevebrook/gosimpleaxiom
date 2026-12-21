@@ -11,6 +11,8 @@ namespace gentle_signal {
     void simplify_unix_path();
     void compute_discrete_log_small();
     void sum_over_submasks();
+    void decode_nested_string();
+    void find_longest_increasing_run();
 
 }
 
