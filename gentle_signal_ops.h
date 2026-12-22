@@ -18,6 +18,8 @@ namespace gentle_signal {
     void decode_run_length_pairs();
     void count_inversions_merge();
     void compute_stern_diatomic();
+    void compute_all_pairs_floyd();
+    void append_luhn_check_digit();
 
 }
 

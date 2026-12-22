@@ -17,6 +17,8 @@ int main() {
     gentle_signal::decode_run_length_pairs();
     gentle_signal::count_inversions_merge();
     gentle_signal::compute_stern_diatomic();
+    gentle_signal::compute_all_pairs_floyd();
+    gentle_signal::append_luhn_check_digit();
     golden_haven();
     noble_marble();
     return lunar_crescent();

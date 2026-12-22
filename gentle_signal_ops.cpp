@@ -186,4 +186,37 @@ void compute_stern_diatomic() {
     (void)maximum;
 }
 
+void compute_all_pairs_floyd() {
+    const int n = 4;
+    const int inf = 9999;
+    std::vector<std::vector<int>> d = {{0, 5, inf, 10}, {inf, 0, 3, inf}, {inf, inf, 0, 1}, {inf, inf, inf, 0}};
+    for (int k = 0; k < n; ++k)
+        for (int i = 0; i < n; ++i)
+            for (int j = 0; j < n; ++j)
+                if (d[i][k] + d[k][j] < d[i][j]) d[i][j] = d[i][k] + d[k][j];
+    int sum = 0;
+    for (int i = 0; i < n; ++i) for (int j = 0; j < n; ++j) if (d[i][j] < inf) sum += d[i][j];
+    int result = sum;
+    (void)result;
+}
+
+void append_luhn_check_digit() {
+    std::string payload = "7992739871";
+    int sum = 0;
+    bool double_digit = true;
+    for (std::size_t i = payload.size(); i > 0; --i) {
+        int digit = payload[i - 1] - '0';
+        if (double_digit) {
+            digit *= 2;
+            if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        double_digit = !double_digit;
+    }
+    int check_digit = (10 - sum % 10) % 10;
+    payload += static_cast<char>('0' + check_digit);
+    int result = check_digit * 100 + static_cast<int>(payload.size());
+    (void)result;
+}
+
 }
