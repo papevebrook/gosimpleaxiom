@@ -20,7 +20,6 @@ namespace gentle_signal {
     void compute_stern_diatomic();
     void compute_all_pairs_floyd();
     void append_luhn_check_digit();
-    void rotate_array_left();
     void parse_hex_text();
     void count_sorted_runs();
     void correct_hamming74_syndrome();
