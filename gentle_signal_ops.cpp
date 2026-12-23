@@ -245,4 +245,42 @@ void parse_hex_text() {
     (void)value;
 }
 
+void count_sorted_runs() {
+    int seq[14] = {1, 3, 5, 4, 6, 8, 7, 2, 9, 10, 11, 3, 4, 4};
+    int runs = 1, longest_run = 1, current = 1;
+    int descents = 0;
+    for (int i = 1; i < 14; ++i) {
+        if (seq[i] >= seq[i - 1]) {
+            ++current;
+        } else {
+            ++runs;
+            ++descents;
+            current = 1;
+        }
+        if (current > longest_run) longest_run = current;
+    }
+    (void)runs;
+    (void)longest_run;
+    (void)descents;
+}
+
+void correct_hamming74_syndrome() {
+    unsigned int received = 0b1010110u ^ 0b0001000u;
+    unsigned int syndrome = 0u;
+    for (unsigned int parity = 0; parity < 3u; ++parity) {
+        unsigned int check = 0u;
+        for (unsigned int pos = 1u; pos <= 7u; ++pos) {
+            if ((pos >> parity) & 1u) {
+                check ^= (received >> (7u - pos)) & 1u;
+            }
+        }
+        syndrome |= check << parity;
+    }
+    if (syndrome != 0u) {
+        received ^= 1u << (7u - syndrome);
+    }
+    unsigned int result = received * 10u + syndrome;
+    (void)result;
+}
+
 }
