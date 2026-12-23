@@ -24,6 +24,8 @@ namespace gentle_signal {
     void parse_hex_text();
     void count_sorted_runs();
     void correct_hamming74_syndrome();
+    void group_anagram_signatures();
+    void xor_checksum();
 
 }
 

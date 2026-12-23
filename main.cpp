@@ -23,6 +23,8 @@ int main() {
     gentle_signal::parse_hex_text();
     gentle_signal::count_sorted_runs();
     gentle_signal::correct_hamming74_syndrome();
+    gentle_signal::group_anagram_signatures();
+    gentle_signal::xor_checksum();
     golden_haven();
     noble_marble();
     return lunar_crescent();

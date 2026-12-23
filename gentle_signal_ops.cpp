@@ -283,4 +283,29 @@ void correct_hamming74_syndrome() {
     (void)result;
 }
 
+void group_anagram_signatures() {
+    std::vector<std::string> words = {"eat", "tea", "tan", "ate", "nat", "bat"};
+    std::vector<std::string> keys;
+    std::vector<int> group_sizes;
+    for (std::string w : words) {
+        for (std::size_t i = 1; i < w.size(); ++i)
+            for (std::size_t j = i; j > 0 && w[j] < w[j - 1]; --j) std::swap(w[j], w[j - 1]);
+        std::size_t g = keys.size();
+        for (std::size_t k = 0; k < keys.size(); ++k) if (keys[k] == w) { g = k; break; }
+        if (g == keys.size()) { keys.push_back(w); group_sizes.push_back(0); }
+        ++group_sizes[g];
+    }
+    int largest_group = 0;
+    for (int g : group_sizes) if (g > largest_group) largest_group = g;
+    (void)largest_group;
+    (void)keys.size();
+}
+
+void xor_checksum() {
+    int values[4] = {12, 7, 25, 40};
+    int checksum = 0;
+    for (int i = 0; i < 4; ++i) checksum ^= values[i];
+    (void)checksum;
+}
+
 }
