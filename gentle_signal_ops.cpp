@@ -219,4 +219,30 @@ void append_luhn_check_digit() {
     (void)result;
 }
 
+void rotate_array_left() {
+    std::vector<int> arr = {1, 2, 3, 4, 5, 6, 7};
+    std::size_t k = 3 % arr.size();
+    auto reverse_range = [&](std::size_t lo, std::size_t hi) {
+        while (lo < hi) { int t = arr[lo]; arr[lo] = arr[hi]; arr[hi] = t; ++lo; --hi; }
+    };
+    reverse_range(0, k - 1);
+    reverse_range(k, arr.size() - 1);
+    reverse_range(0, arr.size() - 1);
+    int first = arr.front();
+    (void)first;
+}
+
+void parse_hex_text() {
+    std::string hex = "7fE3";
+    long long value = 0;
+    for (char c : hex) {
+        int digit;
+        if (c >= '0' && c <= '9') digit = c - '0';
+        else if (c >= 'a' && c <= 'f') digit = c - 'a' + 10;
+        else digit = c - 'A' + 10;
+        value = value * 16 + digit;
+    }
+    (void)value;
+}
+
 }

@@ -19,6 +19,8 @@ int main() {
     gentle_signal::compute_stern_diatomic();
     gentle_signal::compute_all_pairs_floyd();
     gentle_signal::append_luhn_check_digit();
+    gentle_signal::rotate_array_left();
+    gentle_signal::parse_hex_text();
     golden_haven();
     noble_marble();
     return lunar_crescent();
