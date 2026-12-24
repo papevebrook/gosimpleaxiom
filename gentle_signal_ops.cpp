@@ -152,40 +152,6 @@ void decode_run_length_pairs() {
     (void)result;
 }
 
-void count_inversions_merge() {
-    std::vector<int> arr = {5, 2, 9, 1, 7, 3, 8, 4, 6};
-    std::vector<int> temp(arr.size());
-    long inversions = 0;
-    for (std::size_t width = 1; width < arr.size(); width *= 2) {
-        for (std::size_t start = 0; start < arr.size(); start += 2 * width) {
-            std::size_t mid = start + width < arr.size() ? start + width : arr.size();
-            std::size_t end = start + 2 * width < arr.size() ? start + 2 * width : arr.size();
-            std::size_t l = start, r = mid, k = start;
-            while (l < mid && r < end) {
-                if (arr[l] <= arr[r]) temp[k++] = arr[l++];
-                else { temp[k++] = arr[r++]; inversions += static_cast<long>(mid - l); }
-            }
-            while (l < mid) temp[k++] = arr[l++];
-            while (r < end) temp[k++] = arr[r++];
-        }
-        arr = temp;
-    }
-    (void)inversions;
-}
-
-void compute_stern_diatomic() {
-    const int n = 100;
-    std::vector<long long> stern(n + 1, 0);
-    stern[1] = 1;
-    for (int i = 1; i <= n / 2; ++i) {
-        stern[static_cast<std::size_t>(2 * i)] = stern[static_cast<std::size_t>(i)];
-        if (2 * i + 1 <= n) stern[static_cast<std::size_t>(2 * i + 1)] = stern[static_cast<std::size_t>(i)] + stern[static_cast<std::size_t>(i + 1)];
-    }
-    long long maximum = 0;
-    for (long long v : stern) if (v > maximum) maximum = v;
-    (void)maximum;
-}
-
 void compute_all_pairs_floyd() {
     const int n = 4;
     const int inf = 9999;
