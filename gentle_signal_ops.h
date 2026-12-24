@@ -23,6 +23,8 @@ namespace gentle_signal {
     void correct_hamming74_syndrome();
     void group_anagram_signatures();
     void xor_checksum();
+    void count_inversions_merge();
+    void compute_stern_diatomic();
 
 }
 
