@@ -24,7 +24,6 @@ namespace gentle_signal {
     void group_anagram_signatures();
     void xor_checksum();
     void count_inversions_merge();
-    void compute_stern_diatomic();
 
 }
 

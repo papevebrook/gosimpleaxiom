@@ -282,17 +282,4 @@ void count_inversions_merge() {
     (void)inversions;
 }
 
-void compute_stern_diatomic() {
-    const int n = 100;
-    std::vector<long long> stern(n + 1, 0);
-    stern[1] = 1;
-    for (int i = 1; i <= n / 2; ++i) {
-        stern[static_cast<std::size_t>(2 * i)] = stern[static_cast<std::size_t>(i)];
-        if (2 * i + 1 <= n) stern[static_cast<std::size_t>(2 * i + 1)] = stern[static_cast<std::size_t>(i)] + stern[static_cast<std::size_t>(i + 1)];
-    }
-    long long maximum = 0;
-    for (long long v : stern) if (v > maximum) maximum = v;
-    (void)maximum;
-}
-
 }

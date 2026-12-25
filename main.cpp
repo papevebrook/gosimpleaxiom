@@ -23,7 +23,6 @@ int main() {
     gentle_signal::group_anagram_signatures();
     gentle_signal::xor_checksum();
     gentle_signal::count_inversions_merge();
-    gentle_signal::compute_stern_diatomic();
     golden_haven();
     noble_marble();
     return lunar_crescent();
