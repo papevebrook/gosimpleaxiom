@@ -86,26 +86,6 @@ void find_longest_increasing_run() {
     (void)longest;
 }
 
-void decode_nested_string() {
-    std::string encoded = "3[a2[c]]b";
-    std::vector<int> counts;
-    std::vector<std::string> saved;
-    std::string current;
-    int repeat = 0;
-    for (char ch : encoded) {
-        if (ch >= '0' && ch <= '9') repeat = repeat * 10 + (ch - '0');
-        else if (ch == '[') { counts.push_back(repeat); saved.push_back(current); current.clear(); repeat = 0; }
-        else if (ch == ']') {
-            std::string piece = current;
-            current = saved.back(); saved.pop_back();
-            for (int k = counts.back(); k > 0; --k) current += piece;
-            counts.pop_back();
-        } else current += ch;
-    }
-    int result = static_cast<int>(current.size());
-    (void)result;
-}
-
 void generate_isbn10_check_character() {
     std::string first_nine = "030640615";
     int weighted = 0;
@@ -259,27 +239,6 @@ void xor_checksum() {
     int checksum = 0;
     for (int i = 0; i < 4; ++i) checksum ^= values[i];
     (void)checksum;
-}
-
-void count_inversions_merge() {
-    std::vector<int> arr = {5, 2, 9, 1, 7, 3, 8, 4, 6};
-    std::vector<int> temp(arr.size());
-    long inversions = 0;
-    for (std::size_t width = 1; width < arr.size(); width *= 2) {
-        for (std::size_t start = 0; start < arr.size(); start += 2 * width) {
-            std::size_t mid = start + width < arr.size() ? start + width : arr.size();
-            std::size_t end = start + 2 * width < arr.size() ? start + 2 * width : arr.size();
-            std::size_t l = start, r = mid, k = start;
-            while (l < mid && r < end) {
-                if (arr[l] <= arr[r]) temp[k++] = arr[l++];
-                else { temp[k++] = arr[r++]; inversions += static_cast<long>(mid - l); }
-            }
-            while (l < mid) temp[k++] = arr[l++];
-            while (r < end) temp[k++] = arr[r++];
-        }
-        arr = temp;
-    }
-    (void)inversions;
 }
 
 }
