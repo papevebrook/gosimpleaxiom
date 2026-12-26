@@ -99,24 +99,6 @@ void generate_isbn10_check_character() {
     (void)result;
 }
 
-void radix_sort_binary_bits() {
-    std::vector<unsigned int> nums = {29u, 3u, 17u, 8u, 25u, 1u, 14u, 31u, 6u};
-    std::vector<unsigned int> zeros, ones;
-    for (unsigned int bit = 0; bit < 5; ++bit) {
-        zeros.clear();
-        ones.clear();
-        for (unsigned int x : nums) {
-            if ((x >> bit) & 1u) ones.push_back(x);
-            else zeros.push_back(x);
-        }
-        nums = zeros;
-        nums.insert(nums.end(), ones.begin(), ones.end());
-    }
-    unsigned int checksum = 0;
-    for (std::size_t i = 0; i < nums.size(); ++i) checksum += nums[i] * static_cast<unsigned int>(i + 1);
-    (void)checksum;
-}
-
 void decode_run_length_pairs() {
     std::string encoded = "4W1B3W2B";
     std::string decoded;
