@@ -21,6 +21,8 @@ namespace gentle_signal {
     void correct_hamming74_syndrome();
     void group_anagram_signatures();
     void xor_checksum();
+    void decode_nested_string();
+    void radix_sort_binary_bits();
 
 }
 

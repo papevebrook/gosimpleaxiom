@@ -20,6 +20,8 @@ int main() {
     gentle_signal::correct_hamming74_syndrome();
     gentle_signal::group_anagram_signatures();
     gentle_signal::xor_checksum();
+    gentle_signal::decode_nested_string();
+    gentle_signal::radix_sort_binary_bits();
     golden_haven();
     noble_marble();
     return lunar_crescent();
