@@ -223,26 +223,6 @@ void xor_checksum() {
     (void)checksum;
 }
 
-void decode_nested_string() {
-    std::string encoded = "3[a2[c]]b";
-    std::vector<int> counts;
-    std::vector<std::string> saved;
-    std::string current;
-    int repeat = 0;
-    for (char ch : encoded) {
-        if (ch >= '0' && ch <= '9') repeat = repeat * 10 + (ch - '0');
-        else if (ch == '[') { counts.push_back(repeat); saved.push_back(current); current.clear(); repeat = 0; }
-        else if (ch == ']') {
-            std::string piece = current;
-            current = saved.back(); saved.pop_back();
-            for (int k = counts.back(); k > 0; --k) current += piece;
-            counts.pop_back();
-        } else current += ch;
-    }
-    int result = static_cast<int>(current.size());
-    (void)result;
-}
-
 void radix_sort_binary_bits() {
     std::vector<unsigned int> nums = {29u, 3u, 17u, 8u, 25u, 1u, 14u, 31u, 6u};
     std::vector<unsigned int> zeros, ones;
