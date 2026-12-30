@@ -22,6 +22,8 @@ namespace gentle_signal {
     void group_anagram_signatures();
     void xor_checksum();
     void radix_sort_binary_bits();
+    void decode_nested_string();
+    void count_inversions_merge();
 
 }
 
